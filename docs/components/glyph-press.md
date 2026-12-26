@@ -30,3 +30,46 @@ Use Tab to focus the native buttons and activate a symbol with Enter or Space. K
 ## Verification
 
 Tests append by pointer and keyboard, verify ordered repeated values and the number of occupied art slots, edit via Backspace, enforce capacity after a programmatic assignment, clear, reset and disable. The independent example declares a repeated leaf pattern and proves correct initial JSON without importing the gallery.
+
+## Exact API reference
+
+| Surface | Contract |
+| --- | --- |
+| pattern attribute | Comma-separated declared default sequence. |
+| value property | Fresh array, keeps valid repeated symbols in order, at most six. |
+| disabled | Blocks symbol and editing actions; omits submission. |
+| input/change | Actual sequence changes emit both with detail.value. |
+| parts | frame, scene. |
+
+Only sun, leaf, wave and star are accepted. A sequence is different from the Boolean state of a switch or the order of a set of unique values. In this control an array such as ["leaf","leaf","star"] is deliberate. The same symbol can appear in several independently occupied slots.
+
+### Sequence examples
+
+| Operation | Pattern |
+| --- | --- |
+| pattern="leaf,leaf,star" | ["leaf","leaf","star"] |
+| Press Wave | ["leaf","leaf","star","wave"] |
+| Backspace | ["leaf","leaf","star"] |
+| Clear pattern | [] |
+| Assign ["sun","bad","sun","leaf"] | ["sun","sun","leaf"] |
+| Assign eight valid entries | First six retained |
+| Form reset | ["leaf","leaf","star"] |
+
+## Example application integration
+
+```js
+const press = document.querySelector('pv-glyph-press');
+press.addEventListener('change', ({detail}) => {
+  const sequence = detail.value;
+  console.log('Symbols in order:', sequence.join(' / '));
+});
+press.value = ['star','wave','star'];
+```
+
+The form stores a JSON sequence; parse it as an array and preserve order. Do not send passwords, tokens, one-time codes, identity documents or confidential labels through this control. It is designed for a fictional motif, pattern or local preference, not credential entry.
+
+## Native interaction and QA
+
+Actual buttons represent the four symbols. Numeric shortcuts act only when focus is within this control; they are not global page hotkeys. Backspace in the control's focus context removes the most recent symbol; an explicit Backspace button also works. At maximum capacity, unavailable symbol buttons prevent further input, but clear and backspace remain usable. The readout lists the actual ordered names, while optional motion only stamps the corresponding art slot. Reduced motion removes stamping animation without altering current pattern.
+
+Manual acceptance should cover repeated symbols, empty and full states, invalid assignment, keyboard focus and disabled reset. The hosted gallery test already checks real button and number-key input, repeated order, art slot count, sequence JSON, backspace, capacity, clear, native reset and disabled. The separate example starts with repeated symbols to prove isolated default handling.
