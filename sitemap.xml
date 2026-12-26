@@ -1,2 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/</loc></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/bloom-charge.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/warp-pocket.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/prism-relay.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/trail-compass.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/thump-hold.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/rune-sorter.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/lantern-chorus.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/glyph-press.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/comet-page.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/pixel-verb-ui/examples/twin-gate.html</loc></url>
+</urlset>
