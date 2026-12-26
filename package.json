@@ -19,7 +19,8 @@
     "./bloom-charge": "./controls/bloom-charge.js",
     "./warp-pocket": "./controls/warp-pocket.js",
     "./prism-relay": "./controls/prism-relay.js",
-    "./trail-compass": "./controls/trail-compass.js"
+    "./trail-compass": "./controls/trail-compass.js",
+    "./thump-hold": "./controls/thump-hold.js"
   },
   "scripts": {
     "test": "node tests/static.cjs"
