@@ -37,6 +37,18 @@
       "tag": "pv-rune-sorter",
       "name": "Rune Sorter",
       "category": "ordering"
+    },
+    {
+      "id": "lantern-chorus",
+      "tag": "pv-lantern-chorus",
+      "name": "Lantern Chorus",
+      "category": "multiple-selection"
+    },
+    {
+      "id": "glyph-press",
+      "tag": "pv-glyph-press",
+      "name": "Glyph Press",
+      "category": "pattern-input"
     }
   ]
 }
