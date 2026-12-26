@@ -17,6 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node tests/static.cjs
+      - run: node tools/pack.cjs
       - name: Install pinned browser test runtime
         run: |
           npm install --prefix "$RUNNER_TEMP/pixel-browser" --ignore-scripts --no-audit --no-fund playwright@1.56.0
