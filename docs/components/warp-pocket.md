@@ -30,3 +30,55 @@ Use Tab into the selected radio, then Arrow keys to navigate. Clicking the visib
 ## Verification
 
 The hosted browser test begins at spark, presses ArrowRight to select orb, checks actual selected value, portal identifier, transform position and FormData, resets the host form and verifies disabled state. The independent example initializes spark and proves no other runtime module is imported. Consumers should not depend on internal shadow nodes or CSS class names: use the public value, disabled and change interface instead.
+
+## Exact API reference
+
+| Surface | Contract |
+| --- | --- |
+| value attribute | Initial reset choice; supported IDs leaf, spark, orb, shell. |
+| value property | Current selected ID, normalizes unknown input to leaf. |
+| disabled property/attribute | Native interaction off, host field omitted. |
+| name attribute | Field name; serialized as the selected ID string. |
+| input/change | User selection changes emit both, carrying detail.value. |
+| parts | frame, scene. |
+
+A value is a domain identifier, not the visible label or the index of the selected option. Persist the identifier rather than the visual portal position.
+
+### Example application integration
+
+```js
+const pocket = document.querySelector('pv-warp-pocket');
+const resourceDetails = {
+  leaf: 'Garden material', spark: 'Energy token',
+  orb: 'Navigation token', shell: 'Archive material'
+};
+pocket.addEventListener('change', ({detail}) => {
+  console.log(resourceDetails[detail.value]);
+});
+pocket.value = 'orb'; // silent selection when loading saved preferences
+```
+
+If a host sets the property when loading saved preferences, the corresponding radio and scout repaint immediately without dispatching a fake user selection. The reset default remains the attribute. To establish a new default choice for reset, update the value attribute intentionally.
+
+## State and native radio semantics
+
+The radio group always represents exactly one option. Selecting the already active choice is not a distinct application change. Moving one radio with the arrow keys changes the current selection according to browser-native radio navigation. The component does not add a custom application action to unrelated buttons. The original art's warp halo is a visual response to the real change, not a second control requiring separate activation.
+
+| Scenario | Result |
+| --- | --- |
+| Initial value spark | spark selected and submitted |
+| Assign property shell | shell selected, no input/change |
+| Select leaf by native radio | leaf selected; input/change once |
+| Assign unknown ID | leaf normalized; no event |
+| Form reset | reset to spark if attribute remains spark |
+| Disable host | no submitted field; selected state can still be read |
+
+## Manual integration acceptance
+
+- Verify that Tab reaches the checked native radio and arrow keys change the selected item.
+- At narrow width, ensure the visible label remains reachable and focus is obvious.
+- In reduced motion, check the selected portal and text even when the warp animation is disabled.
+- Verify two instances remain independent when placed into the same form with separate names.
+- A filter panel should read the host's current choice when reopening; it does not need to inspect the artwork.
+
+Current hosted tests explicitly check keyboard navigation, portal ID, scout translation and form lifecycle. Treat additional manual scenarios as acceptance guidance rather than a claim of separate browser-engine coverage.
