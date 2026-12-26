@@ -31,6 +31,12 @@
       "tag": "pv-thump-hold",
       "name": "Thump Hold",
       "category": "hold-confirmation"
+    },
+    {
+      "id": "rune-sorter",
+      "tag": "pv-rune-sorter",
+      "name": "Rune Sorter",
+      "category": "ordering"
     }
   ]
 }
