@@ -49,6 +49,18 @@
       "tag": "pv-glyph-press",
       "name": "Glyph Press",
       "category": "pattern-input"
+    },
+    {
+      "id": "comet-page",
+      "tag": "pv-comet-page",
+      "name": "Comet Page",
+      "category": "pagination"
+    },
+    {
+      "id": "twin-gate",
+      "tag": "pv-twin-gate",
+      "name": "Twin Gate",
+      "category": "interval"
     }
   ]
 }
