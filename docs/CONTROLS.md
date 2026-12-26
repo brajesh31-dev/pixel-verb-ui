@@ -1,6 +1,6 @@
 # Control contracts
 
-All four elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
+All five elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
 
 ## Bloom Charge — `pv-bloom-charge`
 
@@ -36,6 +36,16 @@ All four elements are open Shadow DOM custom elements. Each can be imported inde
 - The scout translates to the selected cell; reduced motion immediately updates without animation. The independent Center button moves to {x:2,y:2}, rather than resetting the whole form.
 - Native reset restores initial attributes, and the form value is JSON text containing x and y.
 - Parts: frame, scene. Export: `TrailCompass`.
+
+## Thump Hold — `pv-thump-hold`
+
+- Original typographic "THUMP!" is a native button itself, not overlay art behind a detached input.
+- A primary pointer press or keyboard Space/Enter held for 700ms progressively compresses the letters and updates a progressbar. Releasing, loss of pointer capture, blur, disable or disconnect cancels an incomplete hold. No confirmation event is fired on cancellation.
+- Click the alternate confirmation button twice for a deliberate non-hold path. Completing either path commits Boolean `confirmed` and emits input/change with `detail = {confirmed, value}`.
+- Attribute `confirmed` defines initial state; property `confirmed` silently sets current state. Attribute/property `value` supplies the submitted string (default "confirmed"). An unconfirmed element is absent from FormData.
+- Reset clears current local confirmation and emits if state changed; outer form reset restores the declared default silently.
+- Part names: frame, scene, hold. Module export: `ThumpHold`.
+- This component does not play audio or perform any external action; host applications own whatever confirmation represents. No background timer survives disconnection.
 
 ## Consumer considerations
 
