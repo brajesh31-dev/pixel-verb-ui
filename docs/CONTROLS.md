@@ -1,6 +1,6 @@
 # Control contracts
 
-All three elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
+All four elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
 
 ## Bloom Charge — `pv-bloom-charge`
 
@@ -27,6 +27,15 @@ All three elements are open Shadow DOM custom elements. Each can be imported ind
 - Checked submits the value; unchecked is absent from FormData, matching checkbox semantics.
 - Crystal geometry joins only when checked, separates on release.
 - Parts: frame, scene, switch. Export: `PrismRelay`.
+
+## Trail Compass — `pv-trail-compass`
+
+- `x` and `y` attributes define the default position. Both accept integer values from 0 through 4; missing or nonnumeric fields default to 2.
+- Read or assign `value` as a fresh `{x,y}` object. Values clamp to the five-by-five map. User moves emit input/change with the same coordinate object; programmatic writes are silent.
+- The map is a radio group with exactly one selected cell, moving roving tabindex, arrow keys for both axes, Home/End for extreme corners, or direct pointer/touch selection.
+- The scout translates to the selected cell; reduced motion immediately updates without animation. The independent Center button moves to {x:2,y:2}, rather than resetting the whole form.
+- Native reset restores initial attributes, and the form value is JSON text containing x and y.
+- Parts: frame, scene. Export: `TrailCompass`.
 
 ## Consumer considerations
 
