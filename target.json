@@ -19,6 +19,12 @@
       "tag": "pv-prism-relay",
       "name": "Prism Relay",
       "category": "toggle"
+    },
+    {
+      "id": "trail-compass",
+      "tag": "pv-trail-compass",
+      "name": "Trail Compass",
+      "category": "coordinate"
     }
   ]
 }
