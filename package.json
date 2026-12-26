@@ -23,7 +23,9 @@
     "./thump-hold": "./controls/thump-hold.js",
     "./rune-sorter": "./controls/rune-sorter.js",
     "./lantern-chorus": "./controls/lantern-chorus.js",
-    "./glyph-press": "./controls/glyph-press.js"
+    "./glyph-press": "./controls/glyph-press.js",
+    "./comet-page": "./controls/comet-page.js",
+    "./twin-gate": "./controls/twin-gate.js"
   },
   "scripts": {
     "test": "node tests/static.cjs"
