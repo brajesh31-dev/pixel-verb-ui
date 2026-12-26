@@ -34,7 +34,7 @@ The first six nodes are ordinary offline validation and do not publish anything.
 
 ## Distribution matrix
 
-All entries below use version `0.0.1`; the personal npm scope is `@brajesh31`, the existing organizational npm and GitHub Packages scope is `@brajesh31-dev`. Actual npm submission is deferred. GitHub availability must be checked on the real package and release pages, never inferred from a prepared archive.
+All entries below use version `0.0.1`; the personal npm scope is `@brajesh31`, the existing organizational npm and GitHub Packages scope is `@brajesh31-dev`. Actual npm submission is deferred. All 13 GitHub preview packages and the corresponding 13 named prereleases were verified public; the exact source is `f8e56ecafad04b39be3585539076d77251aa03de`. [Public releases](https://github.com/brajesh31-dev/pixel-verb-ui/releases) and [package listing](https://github.com/brajesh31-dev?tab=packages&q=pixel-verb-&visibility=public) confirm the available version.
 
 | Control | Standalone import package (name suffix) | Umbrella subpath | Release tag |
 |---|---|---|---|
@@ -83,7 +83,7 @@ node tools/prepare-preview.mjs . /tmp/pixel-github-preview brajesh31-dev github 
 
 For each variant, the script creates 13 named archives, checks the exact archive file allowlist, compares every source byte, records SHA-256, npm shasum and integrity, then installs all thirteen packages into an isolated offline consumer. Each control's individual export and umbrella subpath has both source and declaration checked. A single-package build accepts the final argument `umbrella` or a listed component ID.
 
-The [staging-ready workflow](../.github/workflows/npm-staging-ready.yml) runs without registry writes on pushes, pull requests and manual dispatch. It saves 13 artifacts for each of the three scopes/registry variants, with per-archive `evidence.json`, `pack.json`, and `sha256.txt`; download the workflow artifacts, or reconstruct them when the artifact retention period expires. The GitHub archive differs from the equivalent npm archive only through necessary registry metadata and scope-specific explanatory content. The runtime and declaration are byte-identical across all variants.
+The [staging-ready workflow](../.github/workflows/npm-staging-ready.yml) runs without registry writes on pushes, pull requests and manual dispatch. It saves 13 archives in one artifact bundle for each of the three scopes/registry variants, with per-archive `evidence.json`, `pack.json`, and `sha256.txt`; download the workflow artifacts, or reconstruct them when the artifact retention period expires. The GitHub archive differs from the equivalent npm archive only through necessary registry metadata and scope-specific explanatory content. The runtime and declaration are byte-identical across all variants.
 
 ## GitHub Packages and releases
 
@@ -99,7 +99,7 @@ Follow the registry's normal authentication process if required; never put a tok
 
 ## Prepared npm submissions, deferred
 
-The maintainer has asked to prepare both npm scopes in the repository while actual submissions are deferred. **26 npm archives (13 per scope) are planned. Prepared does not mean staged, released or publicly installable.** Do not automatically submit packages on a push, via a CI token or a release job.
+The maintainer has asked to prepare both npm scopes in the repository while actual submissions are deferred. **All 26 npm archives (13 per scope) have passed offline checks and are prepared. None have been submitted or staged. Prepared does not mean released or publicly installable.** For the exact source, recorded versions and per-archive hashes that survive temporary artifact expiry, use the [staging inventory](STAGING-INVENTORY.md). Do not automatically submit packages on a push, via a CI token or a release job.
 
 When the owner expressly asks to resume staging, check the account's actual reservations and existing version/stage records. Use the official npm staged workflow:
 
@@ -121,7 +121,7 @@ A registry is optional: use a locally copied single runtime or exact source from
 <pv-orbit-dial name="heading"></pv-orbit-dial>
 ```
 
-Pin the SHA rather than main. npm-backed jsDelivr is only available after public npm approval and independent verification. Never treat a staged reservation as a public CDN endpoint.
+Pin the SHA rather than main. All 12 runtime links at `f8e56ecafad04b39be3585539076d77251aa03de` were byte-compared against the exact original source. npm-backed jsDelivr is only available after public npm approval and independent verification. Never treat a staged reservation as a public CDN endpoint.
 
 ## Integrity and rollback guidance
 
