@@ -26,12 +26,14 @@ jobs:
       - run: node tools/pack.cjs
       - name: Install pinned browser runtime
         run: |
-          npm install --prefix "$RUNNER_TEMP/pixel-browser" --ignore-scripts --no-audit --no-fund playwright@1.56.0
+          npm install --prefix "$RUNNER_TEMP/pixel-browser" --ignore-scripts --no-audit --no-fund playwright@1.56.0 typescript@5.9.3
           "$RUNNER_TEMP/pixel-browser/node_modules/.bin/playwright" install --only-shell chromium
       - name: Exercise actual control behaviors
         run: |
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/pixel-browser/node_modules/playwright"
           node tests/browser.cjs
+          node tests/standalone.cjs
+          "$RUNNER_TEMP/pixel-browser/node_modules/.bin/tsc" --strict --noEmit --target ES2022 --lib ES2022,DOM --module NodeNext --moduleResolution NodeNext tests/types.ts
   publish:
     needs: verify
     runs-on: ubuntu-24.04
