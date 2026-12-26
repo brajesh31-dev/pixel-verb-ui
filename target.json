@@ -61,6 +61,18 @@
       "tag": "pv-twin-gate",
       "name": "Twin Gate",
       "category": "interval"
+    },
+    {
+      "id": "orbit-dial",
+      "tag": "pv-orbit-dial",
+      "name": "Orbit Dial",
+      "category": "rotary-heading"
+    },
+    {
+      "id": "ember-timer",
+      "tag": "pv-ember-timer",
+      "name": "Ember Timer",
+      "category": "countdown"
     }
   ]
 }
