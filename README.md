@@ -6,7 +6,7 @@
 
 ## Collection progress
 
-The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first eight implemented files are:
+The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first ten implemented files are:
 
 | Control | Input family | Real action | One-file source |
 | --- | --- | --- | --- |
@@ -18,6 +18,8 @@ The target **175 distinct controls** was drawn once from the requested inclusive
 | Rune Sorter | Reordering | Move one selected rune tile in an actual ordered list | [rune-sorter.js](controls/rune-sorter.js) |
 | Lantern Chorus | Multiple selection | Illuminate any combination of four independently moving street lights | [lantern-chorus.js](controls/lantern-chorus.js) |
 | Glyph Press | Symbol pattern entry | Stamp individual symbols into an ordered six-slot pattern, with real editing | [glyph-press.js](controls/glyph-press.js) |
+| Comet Page | Pagination | Move an actual sky-map bookmark to the selected page using bounded navigation and direct jump | [comet-page.js](controls/comet-page.js) |
+| Twin Gate | Interval range | Move linked gate posts to define real ordered lower and upper limits | [twin-gate.js](controls/twin-gate.js) |
 
 The target is not a claim that 175 components already exist. The fifth control uses a non-audible manga-style sound-effect graphic as the button itself. All future entries must be distinct controls and pass both dependency and functional verification.
 
