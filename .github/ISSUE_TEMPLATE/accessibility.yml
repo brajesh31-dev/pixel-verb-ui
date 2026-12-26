@@ -1,0 +1,40 @@
+name: Accessibility or input issue
+description: Report keyboard, focus, reduced-motion, input modality or assistive-technology behavior.
+title: "[Accessibility] "
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Exact component tag and example URL
+      placeholder: pv-thump-hold
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser/version, OS and assistive technology if relevant
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction and focus/input sequence
+      description: Include the actual action, the expected value or role, and what happened. Use fictional data only.
+    validations:
+      required: true
+  - type: checkboxes
+    id: modalities
+    attributes:
+      label: Affected interaction
+      options:
+        - label: Keyboard
+        - label: Pointer or touch
+        - label: Screen-reader or assistive technology
+        - label: Reduced motion
+        - label: Focus visibility or reading order
+        - label: Native form/reset/disabled
+  - type: textarea
+    id: isolated
+    attributes:
+      label: Isolated example result
+      description: Explain whether you can reproduce without your application's other scripts or styles.
