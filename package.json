@@ -5,9 +5,23 @@
   "description": "Single-file, native pixel-art UI controls whose choreography reflects real interaction.",
   "type": "module",
   "license": "MIT",
-  "repository": {"type":"git","url":"git+https://github.com/brajesh31-dev/pixel-verb-ui.git"},
-  "homepage":"https://brajesh31-dev.github.io/pixel-verb-ui/",
-  "files": ["controls", "README.md", "LICENSE"],
-  "exports": {"./bloom-charge":"./controls/bloom-charge.js","./warp-pocket":"./controls/warp-pocket.js","./prism-relay":"./controls/prism-relay.js"},
-  "scripts":{"test":"node tests/static.cjs"}
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/pixel-verb-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/pixel-verb-ui/",
+  "files": [
+    "controls",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./bloom-charge": "./controls/bloom-charge.js",
+    "./warp-pocket": "./controls/warp-pocket.js",
+    "./prism-relay": "./controls/prism-relay.js",
+    "./trail-compass": "./controls/trail-compass.js"
+  },
+  "scripts": {
+    "test": "node tests/static.cjs"
+  }
 }
