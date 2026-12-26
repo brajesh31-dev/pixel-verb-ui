@@ -11,8 +11,14 @@ class TrailCompass extends HTMLElement{
  <path d="M0 57H43V52H64V41H83V45H108V37H150V41H110V49H85V45H66V56H45V61H0Z" fill="#829f75"/>
  <path d="M0 58H47V54H66V43H85V47H109V39H150" fill="none" stroke="#bac795" stroke-width="1"/>
  <path d="M8 14H16V20H8Z M20 26H28V32H20Z M126 9H135V16H126Z M136 20H146V26H136Z M4 85H14V91H4Z M23 91H34V97H23Z M136 80H145V88H136Z" fill="#729c78"/>
+ <path d="M0 1H150V4H0Z M0 96H150V99H0Z" fill="#4f7470"/>
+ <path d="M4 7H22V12H28V17H18V22H10V28H4Z M5 79H17V74H27V79H36V91H30V95H5Z M116 4H146V33H138V21H127V13H116Z M125 72H145V95H112V87H118V78H125Z" fill="#527a65"/>
+ <path d="M8 11h5v3H8Z M15 17h5v2h-5Z M13 83h5v2h-5Z M23 88h5v2h-5Z M128 8h6v2h-6Z M137 13h5v2h-5Z M130 78h5v2h-5Z M138 84h5v2h-5Z" fill="#a0b483"/>
+ <path d="M45 71H54V66H65V69H74V75H65V78H52V75H45Z M83 11H91V7H100V12H106V19H95V22H84Z" fill="#436e63"/>
+ <path d="M48 70H52V72H48Z M60 69H64V71H60Z M86 11H90V13H86Z M97 15H102V17H97Z" fill="#6d9080"/>
+ <path d="M52 5H60V8H52Z M55 11H61V14H55Z M102 88H110V91H102Z M96 94H101V96H96Z M4 36H13V38H4Z M136 55H145V57H136Z" fill="#7d9b88"/>
  <path d="M0 0H150V100H0Z" fill="none" stroke="#759a7d" stroke-width="2"/>
- <g class="scout"><path d="M27 15H33V18H36V24H33V27H27V24H24V18H27Z" fill="#ebd782"/><path d="M27 19H29V21H27Z M31 19H33V21H31Z" fill="#23413e"/><path d="M27 27H33V31H27Z" fill="#a8d7a9"/></g>
+ <g class="scout"><path d="M26 13H34V15H36V18H37V24H34V27H26V24H23V18H24V15H26Z" fill="#182d36"/><path d="M26 15H34V17H36V23H34V25H26V23H24V17H26Z" fill="#d8bd72"/><path d="M27 15H33V17H27Z M25 18H35V19H25Z" fill="#f3df9a"/><path d="M27 20H29V22H27Z M31 20H33V22H31Z" fill="#23413e"/><path d="M28 23H32V24H28Z" fill="#9b8060"/><path d="M26 25H34V29H32V31H28V29H26Z" fill="#85b6a1"/><path d="M27 25H29V29H27Z M31 25H33V29H31Z" fill="#d3dbc1"/><path d="M25 28H27V31H25Z M33 28H35V31H33Z" fill="#e1d18c"/></g>
  </svg><div class="board" role="radiogroup" aria-label="Map coordinate">${Array.from({length:25},(_,i)=>`<button type="button" role="radio" aria-checked="false" aria-label="Column ${i%5+1}, row ${Math.floor(i/5)+1}" tabindex="-1" data-x="${i%5}" data-y="${Math.floor(i/5)}" class="tile"></button>`).join('')}</div></div>
  <div class="readout"><strong class="coord">03:03</strong><small>NODE / COLUMN : ROW</small><button type="button" class="reset">Center</button></div><p class="hint" role="status">Choose a tile, or use arrow keys.</p></section>`;
  const board=s.querySelector('.board');board.addEventListener('click',e=>{if(e.target.matches('.tile'))this.#move(Number(e.target.dataset.x),Number(e.target.dataset.y),true,true);});board.addEventListener('keydown',e=>{const delta={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};if(delta[e.key]){e.preventDefault();const [a,b]=delta[e.key];this.#move(this.#x+a,this.#y+b,true,true);}else if(e.key==='Home'||e.key==='End'){e.preventDefault();this.#move(e.key==='Home'?0:4,e.key==='Home'?0:4,true,true);}});s.querySelector('.reset').addEventListener('click',()=>this.#move(2,2,true,false));}
