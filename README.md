@@ -25,7 +25,7 @@ The target is not a claim that 175 components already exist. The fifth control u
 
 ## Quick start
 
-Copy only the required `.js` file into an application and import the file as a module. There is no required stylesheet, asset directory, runtime install or build step. For example:
+Copy only the required `.js` file into an application and import the file as a module. There is no required stylesheet, asset directory, runtime install or build step. Optional matching TypeScript declarations and independently verified HTML consumer examples accompany each module. For example:
 
 ```html
 <script type="module" src="./controls/bloom-charge.js"></script>
@@ -44,6 +44,23 @@ form.addEventListener('change', () => {
 
 Preview changes in Bloom Charge are explicitly separate from the confirmed value. In Warp Pocket and Prism Relay, values commit on actual native radio/switch input. Programmatic property changes do not synthesize input/change events.
 
+## Individual developer guides and isolated examples
+
+| Component | Detailed API, use and QA | Standalone example | Optional type declarations |
+| --- | --- | --- | --- |
+| Bloom Charge | [Guide](docs/components/bloom-charge.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/bloom-charge.html) | [Types](controls/bloom-charge.d.ts) |
+| Warp Pocket | [Guide](docs/components/warp-pocket.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/warp-pocket.html) | [Types](controls/warp-pocket.d.ts) |
+| Prism Relay | [Guide](docs/components/prism-relay.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/prism-relay.html) | [Types](controls/prism-relay.d.ts) |
+| Trail Compass | [Guide](docs/components/trail-compass.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/trail-compass.html) | [Types](controls/trail-compass.d.ts) |
+| Thump Hold | [Guide](docs/components/thump-hold.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/thump-hold.html) | [Types](controls/thump-hold.d.ts) |
+| Rune Sorter | [Guide](docs/components/rune-sorter.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/rune-sorter.html) | [Types](controls/rune-sorter.d.ts) |
+| Lantern Chorus | [Guide](docs/components/lantern-chorus.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/lantern-chorus.html) | [Types](controls/lantern-chorus.d.ts) |
+| Glyph Press | [Guide](docs/components/glyph-press.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/glyph-press.html) | [Types](controls/glyph-press.d.ts) |
+| Comet Page | [Guide](docs/components/comet-page.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/comet-page.html) | [Types](controls/comet-page.d.ts) |
+| Twin Gate | [Guide](docs/components/twin-gate.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/twin-gate.html) | [Types](controls/twin-gate.d.ts) |
+
+Examples deliberately load only one runtime module. No gallery code or other control is needed.
+
 ## Architecture
 
 Each module registers a custom element, attaches a Shadow DOM, and uses ElementInternals for form participation. Inline original shape-rendered SVG drives visual feedback. The same state drives the programmatic API, actual interaction, readout, animation, accessibility and form submission. Motion uses short step-based timings, and reduced-motion users receive immediate state updates instead of animated choreography. No component makes an external request.
@@ -57,7 +74,7 @@ node tests/static.cjs
 python3 -m http.server 8000
 ```
 
-The static gate verifies actual file inventory, syntax, standalone modules, form association, original pixel art and gallery linkage. The Playwright test suite runs independent interactions at desktop and mobile widths; the repository workflow pins the browser test dependency only for development, not runtime. See [testing details](docs/TESTING.md).
+The static gate verifies actual file inventory, syntax, standalone modules, form association, original pixel art and gallery linkage. The Playwright test suite runs independent interactions at desktop and mobile widths; the repository workflow pins the browser test dependency only for development, not runtime. See [testing details](docs/TESTING.md). Each examples/<component>.html is a separate consumer page with only its corresponding single-module import, actual default FormData, disabled compatibility and form reset. TypeScript declarations sit beside runtime modules and are not additional runtime files.
 
 ## Distribution
 
