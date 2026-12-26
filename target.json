@@ -25,6 +25,12 @@
       "tag": "pv-trail-compass",
       "name": "Trail Compass",
       "category": "coordinate"
+    },
+    {
+      "id": "thump-hold",
+      "tag": "pv-thump-hold",
+      "name": "Thump Hold",
+      "category": "hold-confirmation"
     }
   ]
 }
