@@ -6,13 +6,14 @@
 
 ## Collection progress
 
-The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first three implemented files are:
+The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first four implemented files are:
 
 | Control | Input family | Real action | One-file source |
 | --- | --- | --- | --- |
 | Bloom Charge | Confirmable bounded range | Draft bloom grows with energy; confirmation updates submitted value and radiates petals | [bloom-charge.js](controls/bloom-charge.js) |
 | Warp Pocket | Single selection | A pixel runner travels to the selected inventory pocket; native radio state and submitted value change | [warp-pocket.js](controls/warp-pocket.js) |
 | Prism Relay | Boolean | Separate crystal halves connect when enabled; the switch and form state follow the same Boolean | [prism-relay.js](controls/prism-relay.js) |
+| Trail Compass | Two-axis coordinate | A small scout travels to the actual selected grid cell | [trail-compass.js](controls/trail-compass.js) |
 
 The target is not a claim that 175 components already exist. All future entries must be distinct controls and pass both dependency and functional verification.
 
