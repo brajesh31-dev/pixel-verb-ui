@@ -292,7 +292,7 @@ The static gate verifies actual file inventory, syntax, standalone modules, form
 
 ## Distribution
 
-The source manifest stays private to prevent accidental publication. Code-only package preparation and staging readiness are handled separately from actual registry publication. Further npm publication is deferred until explicitly authorized; source availability and verified local archives are not statements that a registry release exists. The direct one-file import remains available without any registry. Consult the current [distribution guide](docs/DISTRIBUTION.md) for prepared package formats, verification and actual publication status.
+The source manifest stays private to prevent accidental publication. **13 original-code GitHub Packages and 13 named v0.0.1 GitHub prereleases are public and verified**, including the umbrella and twelve individually installable controls. All 26 npm archives (13 personal and 13 organization) are ready for future staged submission; none have been submitted. Actual npm publication is deferred until explicitly requested and the owner completes their approval. All twelve exact-source jsDelivr runtime links match the verified release commit. The direct one-file import remains available without any registry. Consult the [distribution guide](docs/DISTRIBUTION.md) and [durable staging inventory](docs/STAGING-INVENTORY.md) for exact source, package coordinates, local toolchain versions, archive digests, and rebuild instructions.
 
 ## Support and contribution
 
