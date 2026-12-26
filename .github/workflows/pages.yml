@@ -17,6 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node tests/static.cjs
+      - run: node tests/documentation.cjs
       - run: node tools/pack.cjs
       - name: Install pinned browser test runtime
         run: |
