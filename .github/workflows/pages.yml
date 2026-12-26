@@ -1,0 +1,50 @@
+name: Verify and deploy Pixel Verb
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pixel-verb-pages
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node tests/static.cjs
+      - name: Install pinned browser test runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pixel-browser" --ignore-scripts --no-audit --no-fund playwright@1.56.0
+          "$RUNNER_TEMP/pixel-browser/node_modules/.bin/playwright" install --only-shell chromium
+      - name: Verify actual native interactions
+        run: |
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/pixel-browser/node_modules/playwright"
+          node tests/browser.cjs
+      - name: Assemble static artifact
+        run: |
+          mkdir -p _site/controls
+          cp index.html _site/
+          cp controls/*.js _site/controls/
+          cp robots.txt sitemap.xml _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: _site
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: deployment
