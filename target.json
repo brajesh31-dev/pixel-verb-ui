@@ -1,0 +1,24 @@
+{
+  "target": 175,
+  "name": "Pixel Verb UI",
+  "components": [
+    {
+      "id": "bloom-charge",
+      "tag": "pv-bloom-charge",
+      "name": "Bloom Charge",
+      "category": "range"
+    },
+    {
+      "id": "warp-pocket",
+      "tag": "pv-warp-pocket",
+      "name": "Warp Pocket",
+      "category": "selection"
+    },
+    {
+      "id": "prism-relay",
+      "tag": "pv-prism-relay",
+      "name": "Prism Relay",
+      "category": "toggle"
+    }
+  ]
+}
