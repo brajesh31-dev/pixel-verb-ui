@@ -9,7 +9,7 @@ const port=8789;
   for(const viewport of [{width:1280,height:840},{width:390,height:740},{width:320,height:700}]){
    const page=await browser.newPage({viewport,reducedMotion:viewport.width===320?'reduce':'no-preference'}),errors=[];
    page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(r.url()+' '+r.status())});
-   await page.goto('http://127.0.0.1:'+port+'/');await page.waitForFunction(()=>['pv-bloom-charge','pv-warp-pocket','pv-prism-relay','pv-trail-compass','pv-thump-hold'].every(t=>customElements.get(t)));
+   await page.goto('http://127.0.0.1:'+port+'/');await page.waitForFunction(()=>['pv-bloom-charge','pv-warp-pocket','pv-prism-relay','pv-trail-compass','pv-thump-hold','pv-rune-sorter'].every(t=>customElements.get(t)));
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'no horizontal overflow');
    const bloom=page.locator('pv-bloom-charge'),range=bloom.getByRole('slider'),confirm=bloom.getByRole('button',{name:'Confirm bloom'});
    assert.equal(await bloom.evaluate(e=>e.value),25);assert.equal(await confirm.isEnabled(),false);
@@ -35,7 +35,11 @@ const port=8789;
    await hold.scrollIntoViewIfNeeded();const rect=await hold.boundingBox();await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);await page.mouse.down();await page.waitForTimeout(120);await page.mouse.up();assert.equal(await thump.evaluate(e=>e.confirmed),false);
    await alternate.click();assert.equal(await thump.evaluate(e=>e.confirmed),false);await thump.getByRole('button',{name:'Confirm now'}).click();assert.equal(await thump.evaluate(e=>e.confirmed),true);
    await thump.evaluate(e=>e.disabled=true);assert.equal(await hold.isEnabled(),false);assert.equal(await thump.evaluate(e=>new FormData(e.closest('form')).has('confirmed')),false);
-   assert.deepEqual(errors,[]);console.log('PASS all five functional controls, forms, keyboard, visual state and width',viewport.width);
+   const sort=page.locator('pv-rune-sorter'),left=sort.getByRole('button',{name:'← Move left'}),right=sort.getByRole('button',{name:'Move right →'});
+   assert.deepEqual(await sort.evaluate(e=>e.value),['tide','ember','moss']);assert.equal(await sort.evaluate(e=>e.selected),'ember');await right.click();assert.deepEqual(await sort.evaluate(e=>e.value),['tide','moss','ember']);assert.equal(await right.isEnabled(),false);assert.equal(await sort.locator('.rune[data-id=ember]').evaluate(e=>e.style.transform),'translateX(88px)');
+   assert.equal(await sort.evaluate(e=>new FormData(e.closest('form')).get('priority')),'["tide","moss","ember"]');await sort.locator('label').filter({hasText:'MOSS'}).click();assert.deepEqual(await sort.evaluate(e=>e.value),['tide','moss','ember']);await left.click();assert.deepEqual(await sort.evaluate(e=>e.value),['moss','tide','ember']);assert.equal(await left.isEnabled(),false);
+   await sort.getByRole('button',{name:'Restore order'}).click();assert.deepEqual(await sort.evaluate(e=>e.value),['tide','ember','moss']);await sort.evaluate(e=>{e.value=['ember','unknown','ember','tide'];});assert.deepEqual(await sort.evaluate(e=>e.value),['ember','tide','moss']);await sort.locator('..').getByRole('button',{name:'Reset',exact:true}).click();assert.deepEqual(await sort.evaluate(e=>e.value),['tide','ember','moss']);await sort.evaluate(e=>e.disabled=true);assert.equal(await left.isEnabled(),false);assert.equal(await sort.evaluate(e=>new FormData(e.closest('form')).has('priority')),false);
+   assert.deepEqual(errors,[]);console.log('PASS all six functional controls, forms, keyboard, visual state and width',viewport.width);
    await page.close();
   }
  }finally{await browser?.close();server.kill();}
