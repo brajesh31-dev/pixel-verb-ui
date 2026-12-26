@@ -1,0 +1,28 @@
+name: Documentation correction
+description: Report a broken link, inaccurate API contract, wrong example or unsupported claim.
+title: "[Docs] "
+body:
+  - type: input
+    id: path
+    attributes:
+      label: Documentation file and relevant section
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component tag or related source file, if applicable
+  - type: textarea
+    id: current
+    attributes:
+      label: Current wording or example
+      description: Quote a short relevant section or include a source link.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior or correct reference
+      description: Describe the observed state, expected correction and reproduction if possible.
+    validations:
+      required: true
