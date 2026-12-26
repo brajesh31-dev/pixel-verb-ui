@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Integration and support guide
+    url: https://github.com/brajesh31-dev/pixel-verb-ui/blob/main/SUPPORT.md
+    about: Use a minimal isolated example for normal questions and integration issues.
+  - name: Private vulnerability reporting guidance
+    url: https://github.com/brajesh31-dev/pixel-verb-ui/blob/main/SECURITY.md
+    about: Do not disclose exploit details, private data, or credentials in a public issue.
