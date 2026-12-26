@@ -6,7 +6,7 @@
 
 ## Collection progress
 
-The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first five implemented files are:
+The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first six implemented files are:
 
 | Control | Input family | Real action | One-file source |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ The target **175 distinct controls** was drawn once from the requested inclusive
 | Prism Relay | Boolean | Separate crystal halves connect when enabled; the switch and form state follow the same Boolean | [prism-relay.js](controls/prism-relay.js) |
 | Trail Compass | Two-axis coordinate | A small scout travels to the actual selected grid cell | [trail-compass.js](controls/trail-compass.js) |
 | Thump Hold | Deliberate timed confirmation | Press and hold the actual manga-style moving typography; early release cancels | [thump-hold.js](controls/thump-hold.js) |
+| Rune Sorter | Reordering | Move one selected rune tile in an actual ordered list | [rune-sorter.js](controls/rune-sorter.js) |
 
 The target is not a claim that 175 components already exist. The fifth control uses a non-audible manga-style sound-effect graphic as the button itself. All future entries must be distinct controls and pass both dependency and functional verification.
 
