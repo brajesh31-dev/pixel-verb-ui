@@ -1,0 +1,42 @@
+{
+  "bloom-charge": {
+    "tag": "pv-bloom-charge",
+    "initial": "25"
+  },
+  "warp-pocket": {
+    "tag": "pv-warp-pocket",
+    "initial": "spark"
+  },
+  "prism-relay": {
+    "tag": "pv-prism-relay",
+    "initial": "linked"
+  },
+  "trail-compass": {
+    "tag": "pv-trail-compass",
+    "initial": "{\"x\":1,\"y\":3}"
+  },
+  "thump-hold": {
+    "tag": "pv-thump-hold",
+    "initial": null
+  },
+  "rune-sorter": {
+    "tag": "pv-rune-sorter",
+    "initial": "[\"moss\",\"tide\",\"ember\"]"
+  },
+  "lantern-chorus": {
+    "tag": "pv-lantern-chorus",
+    "initial": "[\"signal\",\"amber\"]"
+  },
+  "glyph-press": {
+    "tag": "pv-glyph-press",
+    "initial": "[\"leaf\",\"leaf\",\"star\"]"
+  },
+  "comet-page": {
+    "tag": "pv-comet-page",
+    "initial": "2"
+  },
+  "twin-gate": {
+    "tag": "pv-twin-gate",
+    "initial": "{\"start\":15,\"end\":60}"
+  }
+}
