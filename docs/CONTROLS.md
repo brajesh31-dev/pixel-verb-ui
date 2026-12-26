@@ -1,6 +1,6 @@
 # Control contracts
 
-All ten elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
+All twelve elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
 
 ## Bloom Charge — `pv-bloom-charge`
 
@@ -88,6 +88,22 @@ The order is an actual application-level ordered permutation of ember, moss and 
 - Each actual native input changes its corresponding endpoint and the SVG post/interval immediately and emits an input event; finishing the native change emits change. Full interval and Restore bounds commit both ends together.
 - The form value is JSON, outer form reset restores declared defaults, and disabled excludes submission. Both endpoints are rendered with actual proportional transforms.
 - Parts: frame, scene. Export: `TwinGate`.
+
+## Orbit Dial — `pv-orbit-dial`
+
+- `heading` attribute defines default angular heading. `value` is current numeric angle normalized to the closest 5° in [0,360). Negative values and multiples of a complete turn wrap.
+- The compass's native button accepts primary pointer drag around its center. Pointer cancellation restores initial gesture state; releasing emits the final change if it moved. Arrow keys adjust by 5°, Home selects North.
+- Native range offers an alternative, with 0–355 bounds; ±15° buttons and North provide explicit angular actions.
+- User changes emit input/change with `detail.value`; programmatic assignments are silent. FormData is a numeric string, disabled excludes the field and outer reset restores declared heading.
+- Parts: frame, scene, dial. Export: `OrbitDial`.
+
+## Ember Timer — `pv-ember-timer`
+
+- `seconds` attribute/property sets declared default duration (5–300 seconds). Actual countdown is local browser state with no external action. Native Set updates current duration while stopped, Start/Resume runs, Pause freezes, inner Reset returns current chosen duration and outer form reset restores declared default.
+- `value` returns a fresh `{duration,remaining,running}` snapshot with whole-second remaining value rounded up; assigning a snapshot restores paused state rather than starting a timer.
+- Actual timing uses monotonic performance.now with requestAnimationFrame scheduling, not frame-counted timing. Input fires on whole-second updates; Start/Pause/Reset and actual completion emit changes. A completion emits a separate `complete` event once.
+- Disabled pauses and excludes submission. Disconnect pauses without leaving animation tasks. FormData carries JSON snapshot. Reduced motion removes ember flicker, not elapsed-time logic.
+- Parts: frame, scene. Export: `EmberTimer`.
 
 ## Consumer considerations
 
