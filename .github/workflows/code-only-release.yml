@@ -1,0 +1,61 @@
+name: Publish verified code-only preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pixel-verb-code-only-publish
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Require successful Pages deployment for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$GITHUB_SHA&status=success")"
+          jq -e '.workflow_runs | length > 0' <<< "$runs"
+      - run: node tests/static.cjs
+      - run: node tools/pack.cjs
+      - name: Install pinned browser runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pixel-browser" --ignore-scripts --no-audit --no-fund playwright@1.56.0
+          "$RUNNER_TEMP/pixel-browser/node_modules/.bin/playwright" install --only-shell chromium
+      - name: Exercise actual control behaviors
+        run: |
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/pixel-browser/node_modules/playwright"
+          node tests/browser.cjs
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Reconstruct identical code-only archive
+        run: node tools/pack.cjs
+      - name: Publish to GitHub Packages only
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          printf '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}\n' > "$RUNNER_TEMP/pixel-npmrc"
+          chmod 600 "$RUNNER_TEMP/pixel-npmrc"
+          npm publish .dist/*.tgz --userconfig "$RUNNER_TEMP/pixel-npmrc" --registry https://npm.pkg.github.com --access public --ignore-scripts
+      - name: Create code-only GitHub preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          count="$(node -p 'require("./target.json").components.length')"
+          gh release create "v$version" .dist/*.tgz --target "$GITHUB_SHA" --prerelease --title "Pixel Verb UI v$version preview" --notes "$count verified native controls in a code-only archive. Each runtime module is independently usable, dependency-free, and contains original inline vector artwork. Preview, not the complete planned collection."
