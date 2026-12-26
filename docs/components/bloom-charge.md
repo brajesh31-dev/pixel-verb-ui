@@ -32,3 +32,57 @@ The real native range takes arrow, Home and End keys. Confirm and Restore are na
 ## Validation
 
 The gallery test moves to 100 via keyboard, proves confirmed value remains 25, checks all ten petal thresholds, commits once, verifies FormData and the confirmed fill width, restores a draft, then exercises form reset and disabled submission. The isolated example loads exactly one source file and independently verifies default, reset and disabled semantics. Do not infer applied intensity from number of painted petals; read the committed property instead.
+
+## Exact API reference
+
+| Surface | Type | Behavior |
+| --- | --- | --- |
+| value attribute | numeric text | Declared reset default; mutation updates both current values. |
+| value property | number | Current committed value; writing normalizes both committed and draft. |
+| draft | read-only number | Current preview. Reading it does not commit. |
+| commit() | Boolean result | Commit a distinct draft if enabled; false if no change is possible. |
+| disabled | Boolean | Presence reflects host disabled attribute. |
+| name | form field name | Native associated form uses this attribute. |
+| preview | CustomEvent with value number | Actual native range movement, no submitted-state change. |
+| input/change | CustomEvent with value number | Confirmation only, one event of each type on actual committed change. |
+
+Supported parts are frame, scene, value, range and confirm. Styling a part changes appearance but must not hide its focus indicator or native interaction surface. The artwork should remain secondary to the text and range state.
+
+### State transition walkthrough
+
+| Action | Draft | Committed | Submitted energy | Event |
+| --- | --- | --- | --- | --- |
+| Initially value=25 | 25 | 25 | 25 | none |
+| Move range to 80 | 80 | 25 | 25 | preview |
+| Restore | 25 | 25 | 25 | no committed event |
+| Move range to 65 | 65 | 25 | 25 | preview |
+| Confirm | 65 | 65 | 65 | input and change |
+| Confirm again | 65 | 65 | 65 | unavailable/no change |
+| Form reset | 25 | 25 | 25 | native reset; no synthetic commit |
+
+The draft energy gauge is a visual representation of a potential choice. The committed gauge represents the actual submitted value. Don't attach a server action to the preview event if the application expects the user to confirm first. A delayed preview computation should be canceled or superseded by later previews rather than mistaken for a commit.
+
+## Practical application pattern
+
+```js
+const form = document.querySelector('form');
+const control = form.querySelector('pv-bloom-charge');
+control.addEventListener('preview', ({detail}) => {
+  console.debug('Previewing local intensity', detail.value);
+});
+control.addEventListener('change', ({detail}) => {
+  // The application can now update its committed setting.
+  console.log('Confirmed', detail.value, new FormData(form).get('intensity'));
+});
+```
+
+For example, a visual editor can use draft for temporary effects and persist only a host change. Ensure both independent instances have distinct names if they are intended as independent fields. Programmatic assignment updates current state silently, so update any application-owned model separately instead of expecting a callback.
+
+## Boundaries and acceptance checklist
+
+- Assign 103: the state becomes 100. Assign -10: the state becomes zero. Assign 63: the nearest five-step value is 65.
+- A disabled control cannot commit through its native buttons or commit method; FormData omits its field. Programmatic value mutation is still a silent host operation and should not be treated as authorization.
+- Confirm is unavailable when current draft equals committed value. Restore is similarly unavailable; no synthetic event is necessary.
+- Native reset after a series of commits must restore the value attribute and both visual gauges.
+- At reduced motion the petal states still correspond to actual draft thresholds; animation itself is not part of the value.
+- The hosted test checks these central interaction paths on the gallery. Any new boundary or integration scenario above that is not covered by an actual automated assertion belongs in manual QA until a test is added.
