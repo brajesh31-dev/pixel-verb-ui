@@ -14,14 +14,27 @@ class WarpPocket extends HTMLElement{
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   </style><section class="chassis" part="frame"><div class="top"><span>PV / 02 &nbsp; // &nbsp; WARP</span><span>POCKET INDEX</span></div>
   <svg viewBox="0 0 160 80" part="scene" aria-hidden="true" shape-rendering="crispEdges">
-  <rect width="160" height="80" fill="#101d30"/><path d="M0 63H160V80H0Z" fill="#263549"/><path d="M0 65H160M0 74H160" stroke="#536883" stroke-width="1"/>
+  <rect width="160" height="80" fill="#111e32"/><path d="M0 0H160V8H0Z M0 8H160V10H0Z" fill="#263a4d"/>
+ <path d="M0 16H160V18H0Z M0 63H160V80H0Z" fill="#29394f"/>
+ <path d="M0 19H160V22H0Z M0 59H160V63H0Z" fill="#3c5062"/>
+ <path d="M0 22H10V58H0Z M37 22H43V58H37Z M77 22H83V58H77Z M117 22H123V58H117Z M150 22H160V58H150Z" fill="#263649"/>
+ <path d="M2 22H5V57H2Z M38 24H40V56H38Z M78 24H80V56H78Z M118 24H120V56H118Z M155 22H158V57H155Z" fill="#587181"/>
+ <path d="M4 6H20V9H4Z M40 6H56V9H40Z M80 6H96V9H80Z M120 6H136V9H120Z" fill="#8c9c74"/>
+ <path d="M0 70H160V72H0Z" fill="#111f2f"/><g fill="#6b8491"><path d="M4 66H14V68H4Z M24 66H34V68H24Z M44 66H54V68H44Z M64 66H74V68H64Z M84 66H94V68H84Z M104 66H114V68H104Z M124 66H134V68H124Z M144 66H154V68H144Z"/></g><path d="M0 65H160M0 74H160" stroke="#536883" stroke-width="1"/>
   <path d="M0 20H160 M0 40H160" stroke="#3b4b62" stroke-width=".5" stroke-dasharray="2 5"/>
   ${[20,60,100,140].map((x,i)=>`<g data-slot="${slots[i]}" class="portal" stroke="#7393a2"><path d="M${x-15} 26H${x+15}V30H${x+19}V62H${x-19}V30H${x-15}Z" fill="#223c50" stroke-width="1"/><path d="M${x-16} 58H${x+16}V61H${x-16}Z" fill="#7597ac" stroke="none"/></g>`).join('')}
   <g fill="#89c895"><path d="M13 46H17V38H21V44H25V34H30V43H26V49H17V53H13Z"/></g>
   <g fill="#edc271"><path d="M57 34H62V43H70V47H62V55H57V47H49V43H57Z"/><path d="M58 43H62V47H58Z" fill="#fff0b0"/></g>
   <g><path d="M95 37H106V41H110V51H106V55H95V51H91V41H95Z" fill="#82c9cc"/><path d="M95 41H99V45H95Z" fill="#d1ffdf"/></g>
   <g><path d="M135 38H145V43H150V54H130V43H135Z" fill="#dd9c9c"/><path d="M135 47H145V49H135Z" fill="#895e87"/></g>
-  <g class="runner"><path class="flash" d="M10 6H30V10H34V22H30V27H10V22H6V10H10Z" fill="none" stroke="#e6da9d" stroke-width="2"/><path d="M15 7H25V11H29V19H25V23H15V19H11V11H15Z" fill="#d7c97c"/><path d="M16 12H19V15H16Z M22 12H25V15H22Z" fill="#172735"/><path d="M18 24H22V29H18Z" fill="#b3d5c8"/></g>
+  <g class="runner"><path class="flash" d="M10 6H30V10H34V22H30V27H10V22H6V10H10Z" fill="none" stroke="#e6da9d" stroke-width="2"/><path d="M15 7H25V9H27V12H29V18H27V21H25V24H15V21H13V18H11V12H13V9H15Z" fill="#b9a66e"/>
+ <path d="M15 8H25V10H27V14H25V17H15V14H13V10H15Z" fill="#ebd88f"/>
+ <path d="M16 11H18V14H16Z M22 11H24V14H22Z" fill="#223648"/>
+ <path d="M18 15H22V17H18Z" fill="#8a6b56"/>
+ <path d="M15 17H25V22H23V25H17V22H15Z" fill="#759ba2"/><path d="M16 18H18V22H16Z M22 18H24V22H22Z" fill="#b9d5c4"/>
+ <path d="M14 22H17V25H14Z M23 22H26V25H23Z" fill="#5f7e87"/>
+ <path d="M17 26H20V28H17Z M21 26H24V28H21Z" fill="#d1d1a0"/>
+ <path d="M12 13H14V16H12Z M26 13H28V16H26Z" fill="#b27f6b"/></g>
   </svg><div class="state"><strong class="selected">LEAF</strong><small>SELECTED POCKET / <span class="number">01</span></small></div>
   <fieldset><legend>Choose an inventory pocket</legend><div class="choices">${slots.map((v,i)=>`<label class="choice"><input type="radio" name="pocket" value="${v}"><span>${v.toUpperCase()}</span></label>`).join('')}</div></fieldset>
   <p class="status" role="status">Leaf pocket selected.</p></section>`;
