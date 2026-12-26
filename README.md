@@ -6,7 +6,7 @@
 
 ## Collection progress
 
-The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first ten implemented files are:
+The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first twelve implemented files are:
 
 | Control | Input family | Real action | One-file source |
 | --- | --- | --- | --- |
@@ -20,6 +20,8 @@ The target **175 distinct controls** was drawn once from the requested inclusive
 | Glyph Press | Symbol pattern entry | Stamp individual symbols into an ordered six-slot pattern, with real editing | [glyph-press.js](controls/glyph-press.js) |
 | Comet Page | Pagination | Move an actual sky-map bookmark to the selected page using bounded navigation and direct jump | [comet-page.js](controls/comet-page.js) |
 | Twin Gate | Interval range | Move linked gate posts to define real ordered lower and upper limits | [twin-gate.js](controls/twin-gate.js) |
+| Orbit Dial | Rotary angle | Physically turn the original pixel compass to a heading | [orbit-dial.js](controls/orbit-dial.js) |
+| Ember Timer | Local countdown | Start/pause/resume a monotonic countdown with state-driven pixel embers | [ember-timer.js](controls/ember-timer.js) |
 
 The target is not a claim that 175 components already exist. The fifth control uses a non-audible manga-style sound-effect graphic as the button itself. All future entries must be distinct controls and pass both dependency and functional verification.
 
@@ -58,6 +60,8 @@ Preview changes in Bloom Charge are explicitly separate from the confirmed value
 | Glyph Press | [Guide](docs/components/glyph-press.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/glyph-press.html) | [Types](controls/glyph-press.d.ts) |
 | Comet Page | [Guide](docs/components/comet-page.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/comet-page.html) | [Types](controls/comet-page.d.ts) |
 | Twin Gate | [Guide](docs/components/twin-gate.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/twin-gate.html) | [Types](controls/twin-gate.d.ts) |
+| Orbit Dial | [Guide](docs/components/orbit-dial.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/orbit-dial.html) | [Types](controls/orbit-dial.d.ts) |
+| Ember Timer | [Guide](docs/components/ember-timer.md) | [Try standalone](https://brajesh31-dev.github.io/pixel-verb-ui/examples/ember-timer.html) | [Types](controls/ember-timer.d.ts) |
 
 Examples deliberately load only one runtime module. No gallery code or other control is needed.
 
