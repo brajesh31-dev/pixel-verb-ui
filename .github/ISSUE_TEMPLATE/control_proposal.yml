@@ -1,0 +1,25 @@
+name: Distinct control proposal
+description: Propose a new standalone UI input mechanism.
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: Actual input job
+      description: Describe the control's application state and why it differs from existing controls.
+    validations:
+      required: true
+  - type: textarea
+    id: motion
+    attributes:
+      label: State-driven original pixel choreography
+      description: What visible movement represents the actual input? Avoid static decoration or copyrighted characters.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Native interaction and integration contract
+      description: Properties, events, keyboard alternative, disabled/reset, form submission and reduced motion.
+    validations:
+      required: true
