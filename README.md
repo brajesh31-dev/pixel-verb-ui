@@ -6,7 +6,7 @@
 
 ## Collection progress
 
-The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first six implemented files are:
+The target **175 distinct controls** was drawn once from the requested inclusive 30–300 range. The first eight implemented files are:
 
 | Control | Input family | Real action | One-file source |
 | --- | --- | --- | --- |
@@ -16,6 +16,8 @@ The target **175 distinct controls** was drawn once from the requested inclusive
 | Trail Compass | Two-axis coordinate | A small scout travels to the actual selected grid cell | [trail-compass.js](controls/trail-compass.js) |
 | Thump Hold | Deliberate timed confirmation | Press and hold the actual manga-style moving typography; early release cancels | [thump-hold.js](controls/thump-hold.js) |
 | Rune Sorter | Reordering | Move one selected rune tile in an actual ordered list | [rune-sorter.js](controls/rune-sorter.js) |
+| Lantern Chorus | Multiple selection | Illuminate any combination of four independently moving street lights | [lantern-chorus.js](controls/lantern-chorus.js) |
+| Glyph Press | Symbol pattern entry | Stamp individual symbols into an ordered six-slot pattern, with real editing | [glyph-press.js](controls/glyph-press.js) |
 
 The target is not a claim that 175 components already exist. The fifth control uses a non-audible manga-style sound-effect graphic as the button itself. All future entries must be distinct controls and pass both dependency and functional verification.
 
