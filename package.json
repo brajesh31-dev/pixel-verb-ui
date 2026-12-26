@@ -21,7 +21,9 @@
     "./prism-relay": "./controls/prism-relay.js",
     "./trail-compass": "./controls/trail-compass.js",
     "./thump-hold": "./controls/thump-hold.js",
-    "./rune-sorter": "./controls/rune-sorter.js"
+    "./rune-sorter": "./controls/rune-sorter.js",
+    "./lantern-chorus": "./controls/lantern-chorus.js",
+    "./glyph-press": "./controls/glyph-press.js"
   },
   "scripts": {
     "test": "node tests/static.cjs"
