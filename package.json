@@ -16,16 +16,46 @@
     "LICENSE"
   ],
   "exports": {
-    "./bloom-charge": "./controls/bloom-charge.js",
-    "./warp-pocket": "./controls/warp-pocket.js",
-    "./prism-relay": "./controls/prism-relay.js",
-    "./trail-compass": "./controls/trail-compass.js",
-    "./thump-hold": "./controls/thump-hold.js",
-    "./rune-sorter": "./controls/rune-sorter.js",
-    "./lantern-chorus": "./controls/lantern-chorus.js",
-    "./glyph-press": "./controls/glyph-press.js",
-    "./comet-page": "./controls/comet-page.js",
-    "./twin-gate": "./controls/twin-gate.js"
+    "./bloom-charge": {
+      "types": "./controls/bloom-charge.d.ts",
+      "import": "./controls/bloom-charge.js"
+    },
+    "./warp-pocket": {
+      "types": "./controls/warp-pocket.d.ts",
+      "import": "./controls/warp-pocket.js"
+    },
+    "./prism-relay": {
+      "types": "./controls/prism-relay.d.ts",
+      "import": "./controls/prism-relay.js"
+    },
+    "./trail-compass": {
+      "types": "./controls/trail-compass.d.ts",
+      "import": "./controls/trail-compass.js"
+    },
+    "./thump-hold": {
+      "types": "./controls/thump-hold.d.ts",
+      "import": "./controls/thump-hold.js"
+    },
+    "./rune-sorter": {
+      "types": "./controls/rune-sorter.d.ts",
+      "import": "./controls/rune-sorter.js"
+    },
+    "./lantern-chorus": {
+      "types": "./controls/lantern-chorus.d.ts",
+      "import": "./controls/lantern-chorus.js"
+    },
+    "./glyph-press": {
+      "types": "./controls/glyph-press.d.ts",
+      "import": "./controls/glyph-press.js"
+    },
+    "./comet-page": {
+      "types": "./controls/comet-page.d.ts",
+      "import": "./controls/comet-page.js"
+    },
+    "./twin-gate": {
+      "types": "./controls/twin-gate.d.ts",
+      "import": "./controls/twin-gate.js"
+    }
   },
   "scripts": {
     "test": "node tests/static.cjs"
