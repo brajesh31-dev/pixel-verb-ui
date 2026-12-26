@@ -1,0 +1,53 @@
+name: Verify and prepare Pixel Verb staging-ready archives
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pixel-verb-staging-ready-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: brajesh31
+            channel: npm
+          - scope: brajesh31-dev
+            channel: npm
+          - scope: brajesh31-dev
+            channel: github
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and install 13 code-only packages offline
+        env:
+          SCOPE: ${{ matrix.scope }}
+          CHANNEL: ${{ matrix.channel }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node tools/prepare-preview.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/previews" "$SCOPE" "$CHANNEL" "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/staging-ready"
+          for dir in "$RUNNER_TEMP/previews/"*/; do
+            [ -f "$dir/evidence.json" ] || continue
+            dest="$RUNNER_TEMP/staging-ready/$(basename "$dir")"
+            mkdir "$dest"
+            cp "$dir"/*.tgz "$dir"/evidence.json "$dir"/sha256.txt "$dir"/pack.json "$dest/"
+          done
+          test "$(find "$RUNNER_TEMP/staging-ready" -name '*.tgz' | wc -l)" -eq 13
+      - name: Preserve verified archives without any registry upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixel-verb-${{ matrix.scope }}-${{ matrix.channel }}-${{ github.sha }}
+          path: ${{ runner.temp }}/staging-ready
+          if-no-files-found: error
+          retention-days: 30
