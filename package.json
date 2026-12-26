@@ -55,6 +55,14 @@
     "./twin-gate": {
       "types": "./controls/twin-gate.d.ts",
       "import": "./controls/twin-gate.js"
+    },
+    "./orbit-dial": {
+      "types": "./controls/orbit-dial.d.ts",
+      "import": "./controls/orbit-dial.js"
+    },
+    "./ember-timer": {
+      "types": "./controls/ember-timer.d.ts",
+      "import": "./controls/ember-timer.js"
     }
   },
   "scripts": {
