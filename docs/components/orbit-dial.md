@@ -31,3 +31,50 @@ Needle rotation and numeric readout share state. The drag target is a labeled na
 ## Validation
 
 Tests use real pointer and keyboard gestures and inspect state, degree display, actual rotor transform, numeric form value, reset and disabled behavior. The independent consumer loads only this module and starts east (90 degrees), without gallery context.
+
+## Exact API reference
+
+| Surface | Contract |
+| --- | --- |
+| heading attribute | Declared default normalized to nearest 5° in [0,360). |
+| value property | Current numeric angle; writing cancels active drag and normalizes silently. |
+| disabled | Cancels active gesture, prevents native interaction, omits field. |
+| input/change | Actual angle movement; detail.value numeric. Drag emits input during movement and final change when moved. |
+| parts | frame, scene, dial. |
+
+The public angle is a local selector, not compass sensor input. The normalization wraps negative values and a complete rotation; the separate native range offers bounded keyboard endpoints from 0 to 355. The directional label is the nearest cardinal/octant display for the selected angle.
+
+### Input and boundary examples
+
+| Operation | Result |
+| --- | --- |
+| heading=90 | 90°, east |
+| +15 action | 105° |
+| ArrowRight on dial | 110° |
+| Native range Home | 0° |
+| Assign 360 | 0° |
+| Assign -15 | 345° |
+| Assign 87 | 85° |
+| Pointer cancel | initial angle at start of gesture |
+| Native reset | 90° if heading attribute remains 90 |
+
+A pointer drag measures angular position around the scene's center rather than tracking a linear slider. The dial hit area uses native button semantics with an explicit keyboard path. A pointer release commits the final normalized angle; canceled gestures restore the starting angle. The native range and incremental buttons offer equivalent choices without requiring precise pointer motion.
+
+## Example host integration
+
+```js
+const orbit = document.querySelector('pv-orbit-dial');
+orbit.addEventListener('input', ({detail}) => {
+  console.log('Preview heading', detail.value);
+});
+orbit.addEventListener('change', ({detail}) => {
+  console.log('Committed local heading', detail.value);
+});
+orbit.value = 270;
+```
+
+A graphic application can rotate a preview during input and apply its own setting on change. FormData submits a plain decimal string. The browser never reads geographic location, device orientation, physical heading or a sensor.
+
+## Acceptance and accessible operation
+
+Verify a drag around the center, actual angle readout and rotor transform, keyboard increments, wraparound, native range Home, pointer cancellation, reset and disabled. At reduced motion, angular state and needle position still update. The hosted gallery test includes actual pointer angle measurement and a keyboard path; the isolated example starts at 90 degrees. Broader touch-device and assistive technology validation should still be done for a consuming product.
