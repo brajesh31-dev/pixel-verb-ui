@@ -2,6 +2,28 @@
 
 All twelve elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
 
+
+## Individual contract guides
+
+The following detailed guides describe actual defaults, current state, event shapes, native form behavior, application examples, accessibility and test boundaries. The runtime modules remain independently usable; these are optional developer resources.
+
+| Control | Developer guide | Independent example |
+| --- | --- | --- |
+| Bloom Charge | [Guide](components/bloom-charge.md) | [Example](../examples/bloom-charge.html) |
+| Warp Pocket | [Guide](components/warp-pocket.md) | [Example](../examples/warp-pocket.html) |
+| Prism Relay | [Guide](components/prism-relay.md) | [Example](../examples/prism-relay.html) |
+| Trail Compass | [Guide](components/trail-compass.md) | [Example](../examples/trail-compass.html) |
+| Thump Hold | [Guide](components/thump-hold.md) | [Example](../examples/thump-hold.html) |
+| Rune Sorter | [Guide](components/rune-sorter.md) | [Example](../examples/rune-sorter.html) |
+| Lantern Chorus | [Guide](components/lantern-chorus.md) | [Example](../examples/lantern-chorus.html) |
+| Glyph Press | [Guide](components/glyph-press.md) | [Example](../examples/glyph-press.html) |
+| Comet Page | [Guide](components/comet-page.md) | [Example](../examples/comet-page.html) |
+| Twin Gate | [Guide](components/twin-gate.md) | [Example](../examples/twin-gate.html) |
+| Orbit Dial | [Guide](components/orbit-dial.md) | [Example](../examples/orbit-dial.html) |
+| Ember Timer | [Guide](components/ember-timer.md) | [Example](../examples/ember-timer.html) |
+
+See [Integration](INTEGRATION.md) for common form patterns, [Accessibility](ACCESSIBILITY.md) for supported keyboard paths, and [Testing](TESTING.md) for concrete verification evidence.
+
 ## Bloom Charge — `pv-bloom-charge`
 
 - `value` attribute defines default committed value, rounded to increments of five in the inclusive 0–100 range.
