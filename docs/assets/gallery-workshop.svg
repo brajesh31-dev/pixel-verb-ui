@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 96" role="img" aria-label="Original hand-authored pixel art: a twilight garden workshop, detailed terraces, a glowing bloom, a transit scout and a crystal relay." shape-rendering="crispEdges">
+<title>Pixel Verb original gallery art</title>
+<desc>Twilight workshop, terraced landscape, original bloom, transit scout and crystal relay motif. Source-art crop from the current gallery, not a screenshot or an additional component.</desc>
+<defs><pattern id="sky-dither" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0Z M3 3h1v1H3Z" fill="#557b78" opacity=".6"/></pattern><pattern id="tile-floor" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H12V1H0Z M3 0V3H4V0Z M9 3V6H10V3Z" fill="#1e3738"/></pattern></defs>
+<rect width="192" height="96" fill="#17343b"/>
+<path d="M0 0H192V25H0Z" fill="#334f54"/><rect width="192" height="40" fill="url(#sky-dither)" opacity=".45"/>
+<path d="M0 34H17V27H26V19H35V13H50V21H57V27H67V33H80V25H94V17H108V22H114V31H126V25H139V17H151V11H162V18H171V26H184V30H192V58H0Z" fill="#294950"/>
+<path d="M0 36H12V32H29V35H40V29H50V37H69V45H80V38H96V31H108V32H121V44H135V37H151V28H163V36H178V40H192V67H0Z" fill="#38595a"/>
+<path d="M32 19H48V21H32Z M37 14H44V16H37Z M151 14H159V16H151Z" fill="#8b9e81"/>
+<path d="M140 4H147V7H151V14H147V18H140V14H136V7H140Z" fill="#d6c47e"/><path d="M140 4H144V6H140Z M137 8H139V13H137Z" fill="#f2dca0"/>
+<!-- Layered foreground workshop, three working bays, glass and terrace detail. -->
+<path d="M0 45H9V41H16V35H68V41H78V47H114V41H125V35H177V41H186V45H192V77H0Z" fill="#1c343d"/>
+<path d="M15 34H69V37H15Z M124 34H178V37H124Z M76 44H116V47H76Z" fill="#5b8175"/>
+<path d="M18 38H66V40H18Z M126 38H174V40H126Z M79 48H113V50H79Z" fill="#acb38a"/>
+<path d="M8 49H75V75H8Z M77 50H115V75H77Z M117 49H184V75H117Z" fill="#28474a"/>
+<path d="M11 51H17V74H11Z M68 51H73V74H68Z M119 51H124V74H119Z M174 51H181V74H174Z" fill="#52746b"/>
+<path d="M18 50H67V68H18Z M125 50H173V68H125Z" fill="#40625e"/>
+<path d="M19 51H25V53H19Z M28 51H34V53H28Z M37 51H43V53H37Z M46 51H52V53H46Z M55 51H61V53H55Z M126 51H132V53H126Z M135 51H141V53H135Z M144 51H150V53H144Z M153 51H159V53H153Z M162 51H168V53H162Z" fill="#849c81"/>
+<path d="M0 76H192V96H0Z" fill="#3f5b55"/><rect y="78" width="192" height="18" fill="url(#tile-floor)"/>
+<path d="M0 76H192V78H0Z M0 87H192V88H0Z" fill="#9caa8c"/>
+<path d="M0 90H192V92H0Z" fill="#273d3f"/>
+<!-- Bloom, articulated leaf pixels and brass worktable. -->
+<path d="M22 68H65V71H22Z M26 71H61V75H26Z" fill="#b5b38b"/><path d="M24 72H32V76H24Z M55 72H63V76H55Z" fill="#627f6e"/>
+<path d="M40 43H45V68H40Z M29 58H40V62H29Z M45 54H56V58H45Z" fill="#8dc18d"/><path d="M42 43H45V68H42Z M31 59H39V61H31Z M47 55H54V57H47Z" fill="#bddea0"/>
+<path d="M32 38H39V34H47V38H54V47H49V54H37V49H32Z" fill="#b3905b"/>
+<path d="M33 39H39V35H47V39H53V46H48V51H38V47H33Z" fill="#dfbd75"/>
+<path d="M39 39H47V43H49V48H37V43H39Z" fill="#f4df94"/><path d="M41 42H45V47H41Z" fill="#fff1ba"/>
+<path d="M25 31H28V34H31V37H28V40H25V37H22V34H25Z M57 31H60V34H63V37H60V40H57V37H54V34H57Z M42 24H45V27H48V30H45V33H42V30H39V27H42Z" fill="#f0d789"/>
+<!-- Transit track and scout, built as a separate character. -->
+<path d="M76 65H116V70H76Z M80 71H112V74H80Z" fill="#859c8c"/>
+<path d="M81 53H111V65H81Z" fill="#253a4d" stroke="#6f9b99"/>
+<path d="M85 57H89V63H85Z M94 57H98V63H94Z M103 57H107V63H103Z" fill="#acc2a0"/>
+<path d="M91 40H101V42H105V49H102V52H100V56H92V52H89V49H87V43H91Z" fill="#a99567"/>
+<path d="M91 41H101V43H104V48H100V50H92V48H88V43H91Z" fill="#ead48e"/>
+<path d="M92 44H94V46H92Z M98 44H100V46H98Z M94 48H98V50H94Z" fill="#203648"/>
+<path d="M92 51H100V56H97V58H95V56H92Z" fill="#85b0a6"/>
+<!-- Crystal relay and stacked cutaway base. -->
+<path d="M127 68H174V72H127Z M131 72H170V76H131Z" fill="#b5a5ba"/>
+<path d="M141 42H148V48H149V63H141V61H136V47H141Z" fill="#9d86b9"/><path d="M141 42H147V44H141Z M137 48H140V58H137Z M145 49H148V60H145Z" fill="#d9bedd"/><path d="M141 60H148V63H141Z" fill="#6a648a"/>
+<path d="M153 42H160V47H165V61H160V63H153Z" fill="#acc486"/><path d="M154 43H160V45H154Z M161 49H164V59H161Z" fill="#e0e8ad"/><path d="M153 59H160V63H153Z" fill="#6e966f"/>
+<path d="M149 50H153V54H149Z M150 35H152V49H150Z M150 54H152V68H150Z M132 51H136V53H132Z M165 51H169V53H165Z" fill="#f4e3a1"/>
+<!-- Floor pigments and atmospheric foreground rail. -->
+<path d="M6 80H9V82H6Z M18 84H21V86H18Z M32 80H36V82H32Z M65 84H69V86H65Z M85 80H88V82H85Z M109 84H113V86H109Z M126 80H129V82H126Z M157 84H161V86H157Z M176 80H181V83H176Z" fill="#a6b28e"/>
+<path d="M0 94H192V96H0Z" fill="#0e252f"/></svg>
