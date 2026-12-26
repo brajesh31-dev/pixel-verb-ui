@@ -1,6 +1,6 @@
 # Control contracts
 
-All eight elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
+All ten elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
 
 ## Bloom Charge — `pv-bloom-charge`
 
@@ -73,6 +73,21 @@ The order is an actual application-level ordered permutation of ember, moss and 
 - FormData contains the JSON pattern, including an empty array. This is a non-sensitive design/configuration input, NOT a secret or authentication system.
 - Outer form reset restores initial declared pattern, and disabled excludes the control from form submission.
 - Parts: frame, scene. Export: `GlyphPress`.
+
+## Comet Page — `pv-comet-page`
+
+- `pages` attribute/property configures total pages, clamped to an integer between 1 and 24. `page` declares default page; current `value` is an integer clamped within actual total.
+- Native first/previous/next/last action buttons commit a page and disable at their actual boundary. Jump input is a draft number; Go or Enter commits its normalized page. Invalid empty jumps are not a new state. Changing current page moves the bookmark and filled trace to the selected point while rebuilding the actual count markers.
+- Inputs emit committed page detail `{value,pages}`; programmatic writes silently update. FormData submits the page string. Outer reset restores default within current page count, and disabled excludes form data.
+- Parts: frame, scene. Export: `CometPage`.
+
+## Twin Gate — `pv-twin-gate`
+
+- Attributes `start` and `end` declare default endpoints in steps of 5 within 0–100. Current `value` is a fresh `{start,end}` object. Programmatic reversed endpoints normalize to sorted bounds, and invalid bounds use respective defaults.
+- Two separately labeled native ranges constrain each other. Lower cannot travel above current upper; upper cannot travel below current lower. Keyboard arrows/Home/End follow the native range constraints, and a zero-width interval is valid.
+- Each actual native input changes its corresponding endpoint and the SVG post/interval immediately and emits an input event; finishing the native change emits change. Full interval and Restore bounds commit both ends together.
+- The form value is JSON, outer form reset restores declared defaults, and disabled excludes submission. Both endpoints are rendered with actual proportional transforms.
+- Parts: frame, scene. Export: `TwinGate`.
 
 ## Consumer considerations
 
