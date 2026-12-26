@@ -1,6 +1,6 @@
 # Control contracts
 
-All six elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
+All eight elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
 
 ## Bloom Charge — `pv-bloom-charge`
 
@@ -57,6 +57,22 @@ The order is an actual application-level ordered permutation of ember, moss and 
 - Native radio keyboard selection and move buttons provide equivalent keyboard operation. Activated move calls dispatch input/change once, with a copied ordered array in detail.
 - Restore and outer form reset revert to declared initial order (outer reset silently). Selecting a token is only a selection for editing, not a change to the submitted permutation.
 - Part names: frame, scene. Export: `RuneSorter`.
+
+## Lantern Chorus — `pv-lantern-chorus`
+
+- Attribute `selected` supplies initial comma-separated identifiers chosen from paper, signal, moon, amber. The property `value` accepts a selected array, deduplicates and normalizes in stable listed order, and returns a fresh array.
+- Every native checkbox independently controls its lantern; the state-driven scene uses glow, cast light and actual swing only when toggled. Light all and extinguish all are explicit actions that emit one input/change pair if the selection changed.
+- Form data is JSON representing the selected array, including [] when nothing is chosen. Outer reset returns declared selected defaults. Disabled prevents interaction/submission.
+- Part names: frame, scene. Export: `LanternChorus`.
+
+## Glyph Press — `pv-glyph-press`
+
+- `pattern` attribute declares an initial comma-separated pattern of sun, leaf, wave and star. Unlike ordering/multi-selection, repeated symbols are meaningful and retained; the maximum is six entries.
+- Native button presses or numeric keys 1–4 while focused within the control append one symbol. Backspace removes the most recent symbol. Clear empties the pattern. All use the same state and emit a committed event pair only when changed.
+- Values are a fresh array through the `value` property; programmatic writes normalize unsupported entries, cap length at six, and remain silent.
+- FormData contains the JSON pattern, including an empty array. This is a non-sensitive design/configuration input, NOT a secret or authentication system.
+- Outer form reset restores initial declared pattern, and disabled excludes the control from form submission.
+- Parts: frame, scene. Export: `GlyphPress`.
 
 ## Consumer considerations
 
