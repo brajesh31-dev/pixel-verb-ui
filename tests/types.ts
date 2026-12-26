@@ -8,6 +8,8 @@ import {LanternChorus} from '../controls/lantern-chorus.js';
 import {GlyphPress} from '../controls/glyph-press.js';
 import {CometPage} from '../controls/comet-page.js';
 import {TwinGate} from '../controls/twin-gate.js';
+import {OrbitDial} from '../controls/orbit-dial.js';
+import {EmberTimer} from '../controls/ember-timer.js';
 
 const bloom:BloomCharge=document.createElement('pv-bloom-charge');
 bloom.value=70;
@@ -39,5 +41,11 @@ const gate:TwinGate=document.createElement('pv-twin-gate');
 gate.value={start:40,end:85};
 // @ts-expect-error Missing numeric endpoint.
 gate.value={start:0};
-for(const control of [bloom,warp,relay,trail,thump,sort,lantern,glyph,page,gate])control.disabled=true;
+const orbit:OrbitDial=document.createElement('pv-orbit-dial');
+orbit.value=270;
+const timer:EmberTimer=document.createElement('pv-ember-timer');
+timer.seconds=15;timer.value={duration:15,remaining:10,running:false};
+// @ts-expect-error Remaining time is numeric.
+timer.value={duration:15,remaining: "10",running:false};
+for(const control of [bloom,warp,relay,trail,thump,sort,lantern,glyph,page,gate,orbit,timer])control.disabled=true;
 void committed;void draft;
