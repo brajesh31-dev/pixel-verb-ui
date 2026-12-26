@@ -30,3 +30,49 @@ Tiles use a radiogroup with exactly one selected tile and roving tabindex. Arrow
 ## Validation
 
 Browser tests start centered, use both axes by keyboard, check actual coordinate and proportional scout position, verify JSON form data, click top-left, then exercise reset and disable. The separate example initializes x=1/y=3 and verifies its asymmetric default. Do not use internal tile transforms as application state; use the value property and committed change events.
+
+## Exact API reference
+
+| Surface | Contract |
+| --- | --- |
+| x and y attributes | Declared 0–4 coordinates. Missing uses 2. |
+| value property | Fresh {x,y} coordinate object; integer normalization and clamping. |
+| disabled | Interaction disabled and field omitted. |
+| input/change | Genuine user move emits both; detail is the fresh coordinate object `{x,y}`, not a nested value. |
+| Center action | Sets current coordinate to {x:2,y:2}, independent of reset default. |
+| parts | frame, scene. |
+
+The distinction between one-based labels and zero-based state is intentional. Column 1, row 1 is x=0, y=0. Column 5, row 5 is x=4, y=4. Don't subtract one twice in a host that already stores a zero-based grid coordinate.
+
+### Coordinate examples
+
+| Operation | Result |
+| --- | --- |
+| Initial x=1 y=3 | {x:1,y:3} |
+| ArrowRight | {x:2,y:3} |
+| ArrowDown | {x:2,y:4} |
+| ArrowDown at bottom | unchanged |
+| Home | {x:0,y:0} |
+| End | {x:4,y:4} |
+| Center | {x:2,y:2} |
+| Form reset | {x:1,y:3} |
+
+## Example: select a tile for a local board
+
+```js
+const board = document.querySelector('pv-trail-compass');
+board.addEventListener('change', ({detail}) => {
+  const {x,y} = detail;
+  const linearIndex = y * 5 + x;
+  console.log('Selected board cell:', linearIndex);
+});
+board.value = {x:4,y:1};
+```
+
+Only the local coordinate is emitted. No GPS, mapping service or physical direction sensor is accessed. The renderer's translated scout coordinate is derived from state. Use the event detail or public value when deriving application indices.
+
+## Interaction QA
+
+The selected tile has the active radio state and the single keyboard tab stop. Arrow keys update both visual selection and focus. A pointer can select any tile, including a corner. Hitting a boundary retains the valid coordinate; repeated boundary movement is not a meaningful user change. The text label communicates the selected row and column without requiring the map image.
+
+In application QA, test asymmetrical defaults, both axes, every corner, an already selected cell, reset and multiple instances. The hosted tests explicitly exercise the two axes and top-left direct selection; the independent example checks a noncentered default and native form lifecycle. Reduced-motion inspection verifies immediate placement rather than smooth transition.
