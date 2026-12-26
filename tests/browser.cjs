@@ -1,0 +1,32 @@
+'use strict';
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict'),cp=require('node:child_process'),path=require('node:path');
+const port=8789;
+(async()=>{
+ const server=cp.spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:path.resolve(__dirname,'..'),stdio:'ignore'});let browser;
+ try{
+  await new Promise(r=>setTimeout(r,400));
+  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+  for(const viewport of [{width:1280,height:840},{width:390,height:740},{width:320,height:700}]){
+   const page=await browser.newPage({viewport,reducedMotion:viewport.width===320?'reduce':'no-preference'}),errors=[];
+   page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(r.url()+' '+r.status())});
+   await page.goto('http://127.0.0.1:'+port+'/');await page.waitForFunction(()=>['pv-bloom-charge','pv-warp-pocket','pv-prism-relay'].every(t=>customElements.get(t)));
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'no horizontal overflow');
+   const bloom=page.locator('pv-bloom-charge'),range=bloom.getByRole('slider'),confirm=bloom.getByRole('button',{name:'Confirm bloom'});
+   assert.equal(await bloom.evaluate(e=>e.value),25);assert.equal(await confirm.isEnabled(),false);
+   await range.focus();await range.press('End');assert.equal(await bloom.evaluate(e=>e.draft),100);assert.equal(await bloom.evaluate(e=>e.value),25);assert.equal(await bloom.locator('.petal.on').count(),10);
+   await confirm.click();assert.equal(await bloom.evaluate(e=>e.value),100);assert.equal(await bloom.evaluate(e=>new FormData(e.closest('form')).get('charge')),'100');
+   assert.equal(await bloom.locator('.charge-fill').getAttribute('width'),'38');await range.focus();await range.press('Home');await bloom.getByRole('button',{name:'Restore'}).click();assert.equal(await bloom.evaluate(e=>e.draft),100);
+   await bloom.locator('..').getByRole('button',{name:'Reset'}).click();assert.equal(await bloom.evaluate(e=>e.value),25);
+   await bloom.evaluate(e=>e.disabled=true);assert.equal(await range.isEnabled(),false);assert.equal(await bloom.evaluate(e=>new FormData(e.closest('form')).has('charge')),false);
+   const warp=page.locator('pv-warp-pocket');assert.equal(await warp.evaluate(e=>e.value),'spark');
+   const spark=warp.getByRole('radio',{name:'SPARK'});await spark.focus();await spark.press('ArrowRight');assert.equal(await warp.evaluate(e=>e.value),'orb');assert.equal(await warp.locator('.portal.active').getAttribute('data-slot'),'orb');assert.equal(await warp.evaluate(e=>new FormData(e.closest('form')).get('pocket')),'orb');assert.equal(await warp.locator('.runner').evaluate(e=>e.style.transform),'translateX(80px)');
+   await warp.locator('..').getByRole('button',{name:'Reset'}).click();assert.equal(await warp.evaluate(e=>e.value),'spark');
+   await warp.evaluate(e=>e.disabled=true);assert.equal(await spark.isEnabled(),false);
+   const prism=page.locator('pv-prism-relay'),sw=prism.getByRole('switch');assert.equal(await prism.evaluate(e=>new FormData(e.closest('form')).has('relay')),false);
+   await sw.focus();await sw.press('Space');assert.equal(await prism.evaluate(e=>e.checked),true);assert.equal(await prism.locator('.scene').evaluate(e=>e.classList.contains('on')),true);assert.equal(await prism.evaluate(e=>new FormData(e.closest('form')).get('relay')),'on');
+   await prism.locator('..').getByRole('button',{name:'Reset'}).click();assert.equal(await prism.evaluate(e=>e.checked),false);await prism.evaluate(e=>e.disabled=true);assert.equal(await sw.isEnabled(),false);
+   assert.deepEqual(errors,[]);console.log('PASS all three functional controls, forms, keyboard, visual state and width',viewport.width);
+   await page.close();
+  }
+ }finally{await browser?.close();server.kill();}
+})().catch(e=>{console.error(e);process.exitCode=1});
