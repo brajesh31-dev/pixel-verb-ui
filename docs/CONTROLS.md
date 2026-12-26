@@ -1,6 +1,6 @@
 # Control contracts
 
-All five elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
+All six elements are open Shadow DOM custom elements. Each can be imported independently. Common behavior: `disabled` reflects the attribute; a disabled ancestor fieldset also disables the interactive surface and excludes submission. The host's `name` attribute determines the form field. Native form reset returns declared initial state. Programmatic changes are silent. Committed user input dispatches bubbling, composed `input` and `change` events whose detail carries the committed value.
 
 ## Bloom Charge — `pv-bloom-charge`
 
@@ -46,6 +46,17 @@ All five elements are open Shadow DOM custom elements. Each can be imported inde
 - Reset clears current local confirmation and emits if state changed; outer form reset restores the declared default silently.
 - Part names: frame, scene, hold. Module export: `ThumpHold`.
 - This component does not play audio or perform any external action; host applications own whatever confirmation represents. No background timer survives disconnection.
+
+## Rune Sorter — `pv-rune-sorter`
+
+The order is an actual application-level ordered permutation of ember, moss and tide. Separate native radios select a specific rune to move; move controls commit an actual left/right adjacent swap and pixel sprites animate along the same positions. Selecting a rune does **not** modify the ordered value or emit an order change.
+
+- Use `<pv-rune-sorter name="priority" order="tide,ember,moss"></pv-rune-sorter>` after loading its standalone ES module.
+- The host's value is a fresh array; assignments silently normalize unknown and repeated identifiers, retaining first known occurrence then appending absent identifiers in stable default order.
+- FormData serializes committed order as JSON. The selected property is independent of order and accepts one of the recognized identifiers.
+- Native radio keyboard selection and move buttons provide equivalent keyboard operation. Activated move calls dispatch input/change once, with a copied ordered array in detail.
+- Restore and outer form reset revert to declared initial order (outer reset silently). Selecting a token is only a selection for editing, not a change to the submitted permutation.
+- Part names: frame, scene. Export: `RuneSorter`.
 
 ## Consumer considerations
 
